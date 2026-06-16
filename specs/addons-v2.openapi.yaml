@@ -482,7 +482,7 @@ paths:
 
 # NOTE: openapi-generator (future Python SDK) ignores the 3.1 webhooks: section.
 # Hey API (TS, v1) generates these payload types correctly. For Python, webhook
-# payload types must be hand-written or shared. See MAINTAINING.md.
+# payload types must be hand-written or shared.
 webhooks:
   transaction.completed:
     post:

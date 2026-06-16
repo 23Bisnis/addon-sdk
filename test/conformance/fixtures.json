@@ -1,0 +1,25 @@
+{
+  "forward": {
+    "Secret": "install_secret",
+    "Body": "{\"event\":\"x\"}",
+    "Ts": "1700000000",
+    "Nonce": "n-forward",
+    "TenantID": "5",
+    "InstallID": "9",
+    "ResellerID": "7",
+    "UserID": "3",
+    "Signature": "hmac_sha256=0e1d79d8e53abc571325b4839aa5af3ec3547c07695fd50ef6cbe00d5afc4e94"
+  },
+  "jwt": {
+    "Secret": "install_secret",
+    "Slug": "my-addon",
+    "Token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiIyM2Jpc25pcy5jb20iLCJhdWQiOlsibXktYWRkb24iXSwiZXhwIjoxNzgxNzEzODY5LCJuYmYiOjE3ODE2Mjc0NjksImlhdCI6MTc4MTYyNzQ2OSwidGVuYW50X2lkIjo1LCJpbnN0YWxsX2lkIjo5LCJ1c2VyX2lkIjozLCJ1c2VyX3JvbGUiOiJvd25lciIsInBhZ2VfaWQiOiJob21lIiwiY29udGV4dCI6bnVsbH0.1dyxPTuYQwq1KTiA1CCrmhEm94kAF585NuOmyJEBZmQ"
+  },
+  "shared": {
+    "Secret": "install_secret",
+    "Body": "{\"event\":\"x\"}",
+    "Ts": "1700000000",
+    "Nonce": "n-shared",
+    "Signature": "hmac_sha256=befd7d6d7f93bc7891b8addd86868698d4a594c0f671afca1b8a40cff0dfca2f"
+  }
+}

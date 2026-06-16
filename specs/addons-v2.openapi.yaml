@@ -386,7 +386,7 @@ paths:
               type: object
               required: [reseller_id, amount, reason]
               properties:
-                reseller_id: { type: integer, format: int64 }
+                reseller_id: { type: integer, format: int32 }
                 amount: { type: integer, minimum: 1, maximum: 2147483647 }
                 reason: { type: string }
                 idempotency_key: { type: string, maxLength: 128, description: "Fallback if Idempotency-Key header absent." }
@@ -422,7 +422,7 @@ paths:
               type: object
               required: [reseller_id, amount, reason]
               properties:
-                reseller_id: { type: integer, format: int64 }
+                reseller_id: { type: integer, format: int32 }
                 amount: { type: integer, minimum: 1, maximum: 2147483647 }
                 reason: { type: string }
                 idempotency_key: { type: string, maxLength: 128, description: "Fallback if Idempotency-Key header absent." }
@@ -785,9 +785,9 @@ components:
         entry_type: { type: string }
         points: { type: integer }
         balance_after: { type: integer }
-        transaction_id: { type: [integer, 'null'], format: int64 }
-        reference_id: { type: [integer, 'null'], format: int64 }
-        notes: { type: [string, 'null'] }
+        transaction_id: { type: integer, format: int64 }
+        reference_id: { type: integer, format: int64 }
+        notes: { type: string }
         created_at: { type: string, format: date-time }
 
     PointsHistory:

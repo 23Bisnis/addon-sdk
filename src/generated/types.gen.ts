@@ -117,9 +117,9 @@ export type PointsLedgerEntry = {
     entry_type: string;
     points: number;
     balance_after: number;
-    transaction_id?: number | null;
-    reference_id?: number | null;
-    notes?: string | null;
+    transaction_id?: number;
+    reference_id?: number;
+    notes?: string;
     created_at: string;
 };
 

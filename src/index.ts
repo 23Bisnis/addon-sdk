@@ -1,5 +1,7 @@
 // Generated client + types (outbound REST).
 export * from './generated/index.js';
+export { client } from './generated/client.gen.js';
+export type { CreateClientConfig } from './generated/client.gen.js';
 
 // Hand-written runtime layer (inbound verification + helpers).
 export { verifySignature } from './runtime/verify.js';

@@ -13,7 +13,7 @@
   "jwt": {
     "Secret": "install_secret",
     "Slug": "my-addon",
-    "Token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiIyM2Jpc25pcy5jb20iLCJhdWQiOlsibXktYWRkb24iXSwiZXhwIjoxNzgxNzEzODY5LCJuYmYiOjE3ODE2Mjc0NjksImlhdCI6MTc4MTYyNzQ2OSwidGVuYW50X2lkIjo1LCJpbnN0YWxsX2lkIjo5LCJ1c2VyX2lkIjozLCJ1c2VyX3JvbGUiOiJvd25lciIsInBhZ2VfaWQiOiJob21lIiwiY29udGV4dCI6bnVsbH0.1dyxPTuYQwq1KTiA1CCrmhEm94kAF585NuOmyJEBZmQ"
+    "Token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiIyM2Jpc25pcy5jb20iLCJhdWQiOlsibXktYWRkb24iXSwiZXhwIjo0OTM1MjI4NDIyLCJuYmYiOjE3ODE2Mjg0MjIsImlhdCI6MTc4MTYyODQyMiwidGVuYW50X2lkIjo1LCJpbnN0YWxsX2lkIjo5LCJ1c2VyX2lkIjozLCJ1c2VyX3JvbGUiOiJvd25lciIsInBhZ2VfaWQiOiJob21lIiwiY29udGV4dCI6bnVsbH0.i3pA-7SVp99fWABFdy_woGHe48S19QhKvgh1sPnqMLw"
   },
   "shared": {
     "Secret": "install_secret",

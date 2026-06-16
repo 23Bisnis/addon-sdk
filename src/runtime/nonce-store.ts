@@ -3,7 +3,11 @@ export interface NonceStore {
   remember(nonce: string, ttlSeconds: number): Promise<boolean>;
 }
 
-/** Default in-process store. Single-instance only; use Redis in production fleets. */
+/**
+ * Default in-process nonce store. Single-process only — multiple instances or processes do NOT share
+ * state, so use a Redis-backed NonceStore across a fleet. Sweeps expired entries on every call
+ * (O(n) over live nonces), so it is intended for development / low-throughput use, not high-RPS production.
+ */
 export class InMemoryNonceStore implements NonceStore {
   private seen = new Map<string, number>();
   async remember(nonce: string, ttlSeconds: number): Promise<boolean> {

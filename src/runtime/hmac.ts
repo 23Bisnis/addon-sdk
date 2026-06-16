@@ -7,7 +7,10 @@ function toHex(buf: ArrayBuffer): string {
   return s;
 }
 
-/** HMAC-SHA256 over message, returns "hmac_sha256=<hex>" matching the backend. */
+/**
+ * HMAC-SHA256 over message, returns "hmac_sha256=<hex>" matching the backend.
+ * @internal Not part of the public API; used by the runtime + conformance tests.
+ */
 export async function signHmac(secret: string, message: Uint8Array): Promise<string> {
   const key = await crypto.subtle.importKey(
     'raw', new TextEncoder().encode(secret),
@@ -17,7 +20,10 @@ export async function signHmac(secret: string, message: Uint8Array): Promise<str
   return 'hmac_sha256=' + toHex(mac);
 }
 
-/** Length-safe constant-time string compare (hex digests). */
+/**
+ * Length-safe constant-time string compare (hex digests).
+ * @internal Not part of the public API; used by the runtime + conformance tests.
+ */
 export function constantTimeEqual(a: string, b: string): boolean {
   if (a.length !== b.length) return false;
   let v = 0;

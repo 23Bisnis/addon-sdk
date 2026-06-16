@@ -15,6 +15,7 @@ export async function verifyIframeToken(input: VerifyIframeInput): Promise<Ifram
   try {
     const { payload } = await jwtVerify(input.token, new TextEncoder().encode(input.secret), {
       algorithms: ['HS256'], issuer: ISSUER, audience: input.addonSlug,
+      requiredClaims: ['exp'],
     });
     return {
       tenantId: Number(payload.tenant_id), installId: Number(payload.install_id),

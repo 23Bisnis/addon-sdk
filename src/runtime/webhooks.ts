@@ -1,6 +1,7 @@
 import { verifySignature } from './verify.js';
 import type { NonceStore } from './nonce-store.js';
 import type { WebhookEnvelope } from '../generated/types.gen.js';
+import { SignatureError } from './errors.js';
 
 export interface VerifyWebhookInput {
   secret: string;
@@ -12,7 +13,7 @@ export interface VerifyWebhookInput {
 
 function header(h: Record<string, string | undefined>, name: string): string {
   const v = h[name] ?? h[name.toLowerCase()];
-  if (!v) throw new Error(`missing header ${name}`);
+  if (!v) throw new SignatureError(`missing required header ${name}`);
   return v;
 }
 

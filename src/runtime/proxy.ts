@@ -2,9 +2,7 @@ import { forwardCanonical } from './canonical.js';
 import { signHmac, constantTimeEqual } from './hmac.js';
 import type { NonceStore } from './nonce-store.js';
 import { SignatureError, SkewError, ReplayError } from './errors.js';
-
-const MAX_SKEW_SECONDS = 300;
-const NONCE_TTL_SECONDS = 600;
+import { MAX_SKEW_SECONDS, NONCE_TTL_SECONDS } from './constants.js';
 
 export interface TrustedIdentity { tenantId: number; installId: number; resellerId: number; userId: number; }
 
@@ -30,8 +28,8 @@ export async function verifyProxyRequest(input: VerifyProxyInput): Promise<Trust
   const reseller = h(input.headers, 'x-platform-reseller-id');
   const user = h(input.headers, 'x-platform-user-id');
 
+  if (!/^\d+$/.test(ts)) throw new SkewError('malformed timestamp');
   const tsInt = Number.parseInt(ts, 10);
-  if (!Number.isFinite(tsInt)) throw new SkewError('malformed timestamp');
   if (Math.abs(Math.floor((input.now ?? Date.now)() / 1000) - tsInt) > MAX_SKEW_SECONDS) throw new SkewError();
 
   const expected = await signHmac(input.secret, forwardCanonical(ts, nonce, tenant, install, reseller, user, input.body));

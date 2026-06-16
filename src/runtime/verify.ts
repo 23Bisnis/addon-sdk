@@ -2,9 +2,7 @@ import { sharedCanonical } from './canonical.js';
 import { signHmac, constantTimeEqual } from './hmac.js';
 import type { NonceStore } from './nonce-store.js';
 import { SignatureError, SkewError, ReplayError } from './errors.js';
-
-const MAX_SKEW_SECONDS = 300;
-const NONCE_TTL_SECONDS = 600;
+import { MAX_SKEW_SECONDS, NONCE_TTL_SECONDS } from './constants.js';
 
 export interface VerifyInput {
   secret: string;
@@ -19,8 +17,8 @@ export interface VerifyInput {
 /** Verify a shared-canonical signed request (webhook/dispatch/callback). Throws on failure. */
 export async function verifySignature(input: VerifyInput): Promise<void> {
   const nowMs = (input.now ?? Date.now)();
+  if (!/^\d+$/.test(input.timestamp)) throw new SkewError('malformed timestamp');
   const tsInt = Number.parseInt(input.timestamp, 10);
-  if (!Number.isFinite(tsInt)) throw new SkewError('malformed timestamp');
   if (Math.abs(Math.floor(nowMs / 1000) - tsInt) > MAX_SKEW_SECONDS) throw new SkewError();
 
   const expected = await signHmac(input.secret, sharedCanonical(input.timestamp, input.nonce, input.body));

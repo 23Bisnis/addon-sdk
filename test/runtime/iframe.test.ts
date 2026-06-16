@@ -29,4 +29,13 @@ describe('verifyIframeToken', () => {
     await expect(verifyIframeToken({ token: await token({ expOffset: -10 }), secret: 'install_secret', addonSlug: SLUG }))
       .rejects.toBeInstanceOf(ExpiredError);
   });
+  it('rejects a token with no exp claim', async () => {
+    const noExp = await new SignJWT({ tenant_id: 5, install_id: 9, user_id: 3, user_role: 'owner', page_id: 'home' })
+      .setProtectedHeader({ alg: 'HS256' })
+      .setIssuer('23bisnis.com')
+      .setAudience(SLUG)
+      .sign(SECRET);
+    await expect(verifyIframeToken({ token: noExp, secret: 'install_secret', addonSlug: SLUG }))
+      .rejects.toBeInstanceOf(Error);
+  });
 });
